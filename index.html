@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="vi" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:;">
+  <title>Preview</title>
+  <style>
+    :root {
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "Liberation Serif", serif;
+      --font-sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --bg: #E5E5E5;
+      --bg-gradient: radial-gradient(120% 50% at 50% 0%, rgba(255,255,255,0.62) 0%, rgba(229,229,229,0) 60%), linear-gradient(180deg, #ECECEB 0%, #E5E5E5 46%, #DCDCD9 100%);
+      --surface: #ECEEEA;
+      --surface-alt: #F3F4F2;
+      --card: #F9F9F8;
+      --card-bg: linear-gradient(180deg, #FFFFFF 0%, #F9F9F7 62%, #F3F4F2 100%);
+      --header-bg: linear-gradient(180deg, rgba(246,246,245,0.92) 0%, rgba(229,229,229,0.88) 100%);
+      --border: rgba(28,33,30,0.11);
+      --border-strong: rgba(28,33,30,0.22);
+      --ink: #1C211E;
+      --secondary: #434B46;
+      --muted: #656E69;
+      --accent: #244C38;
+      --accent-soft: #E2ECE5;
+      --accent-soft-bg: linear-gradient(180deg, #E8F1EB 0%, #DCE7DF 100%);
+      --btn-primary-bg: linear-gradient(165deg, #33634B 0%, #244C38 52%, #193627 100%);
+      --btn-primary-ink: #FFFFFF;
+      --bronze: #826934;
+      --bronze-border: rgba(142,116,61,0.42);
+      --bronze-soft: #F6F1E6;
+      --terracotta: #8F3E35;
+      --terracotta-soft: #F8ECEA;
+      --shadow-xs: inset 0 1px 0 rgba(255,255,255,0.88), 0 1px 1px rgba(24,30,27,0.05), 0 2px 4px rgba(24,30,27,0.04), 0 5px 10px rgba(24,30,27,0.03);
+      --shadow-sm: inset 0 1px 0 rgba(255,255,255,0.92), 0 1px 1px rgba(24,30,27,0.045), 0 2px 3px rgba(24,30,27,0.04), 0 5px 9px rgba(24,30,27,0.035), 0 11px 20px rgba(24,30,27,0.04), 0 20px 36px rgba(24,30,27,0.03);
+      --shadow-md: inset 0 1px 0 rgba(255,255,255,0.96), 0 1px 1px rgba(24,30,27,0.05), 0 2px 4px rgba(24,30,27,0.045), 0 6px 12px rgba(24,30,27,0.042), 0 14px 26px rgba(24,30,27,0.045), 0 28px 48px rgba(24,30,27,0.038);
+      --shadow-btn-primary: inset 0 1px 0 rgba(255,255,255,0.24), inset 0 -1px 0 rgba(10,22,16,0.28), 0 1px 2px rgba(25,54,39,0.16), 0 3px 6px rgba(25,54,39,0.13), 0 8px 16px rgba(25,54,39,0.11), 0 16px 28px rgba(24,30,27,0.08);
+      --shadow-inset: inset 0 1px 2px rgba(24,30,27,0.07), inset 0 2px 4px rgba(24,30,27,0.03), 0 1px 0 rgba(255,255,255,0.85);
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 22px;
+    }
+
+    [data-theme="dark"] {
+      --bg: #0B0C0F;
+      --bg-gradient: linear-gradient(180deg, #101218 0%, #0B0C0F 50%, #08090C 100%);
+      --surface: #14171F;
+      --surface-alt: #181C25;
+      --card: #161921;
+      --card-bg: linear-gradient(180deg, #1B1F29 0%, #14171E 100%);
+      --header-bg: linear-gradient(180deg, rgba(19,21,26,0.94) 0%, rgba(11,12,15,0.90) 100%);
+      --border: #272B36;
+      --border-strong: #3B4254;
+      --ink: #F5F4F0;
+      --secondary: #C2C8D4;
+      --muted: #8E96A6;
+      --accent: #F2C437;
+      --accent-soft: #2A2516;
+      --accent-soft-bg: linear-gradient(180deg, #322C1A 0%, #242013 100%);
+      --btn-primary-bg: linear-gradient(180deg, #F5CC4D 0%, #E4B62B 100%);
+      --btn-primary-ink: #14120A;
+      --bronze: #E5BC5E;
+      --bronze-border: rgba(229,188,94,0.42);
+      --bronze-soft: #241F14;
+      --terracotta: #E07A70;
+      --terracotta-soft: #2B1918;
+      --shadow-xs: inset 0 1px 0 rgba(255,255,255,0.05), 0 1px 2px rgba(0,0,0,0.35), 0 4px 8px rgba(0,0,0,0.28);
+      --shadow-sm: inset 0 1px 0 rgba(255,255,255,0.06), 0 2px 4px rgba(0,0,0,0.4), 0 10px 22px rgba(0,0,0,0.35);
+      --shadow-md: inset 0 1px 0 rgba(255,255,255,0.08), 0 2px 6px rgba(0,0,0,0.45), 0 16px 34px rgba(0,0,0,0.4);
+      --shadow-btn-primary: inset 0 1px 0 rgba(255,255,255,0.35), 0 2px 6px rgba(0,0,0,0.4), 0 8px 18px rgba(242,196,55,0.18);
+      --shadow-inset: inset 0 1px 3px rgba(0,0,0,0.5), 0 1px 0 rgba(255,255,255,0.04);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.62;
+      font-size: 15.5px;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+      padding-bottom: 86px;
+    }
+    @media (min-width: 768px) { body { padding-bottom: 48px; } }
+
+    :focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; border-radius: 6px; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid var(--border);
+    }
+    .header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 10px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      min-height: 58px;
+    }
+    .header-left { display: flex; align-items: center; gap: 8px; min-width: 0; }
+    .header-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+    .wordmark-btn {
+      background: none;
+      border: 0;
+      padding: 4px 0;
+      cursor: pointer;
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 20px;
+      letter-spacing: -0.025em;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      text-align: left;
+    }
+    .wordmark-btn:hover { color: var(--accent); }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: var(--card-bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 13.5px;
+      font-weight: 500;
+      cursor: pointer;
+      box-shadow: var(--shadow-xs);
+      line-height: 1.25;
+      white-space: nowrap;
+      text-decoration: none;
+    }
+    .btn-primary {
+      background: var(--btn-primary-bg);
+      color: var(--btn-primary-ink);
+      border-color: transparent;
+      box-shadow: var(--shadow-btn-primary);
+    }
+    .btn-block { width: 100%; white-space: normal; text-align: center; }
+    .btn-return {
+      margin-top: 10px;
+      min-height: 44px;
+      padding: 8px 14px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--accent);
+      background: var(--accent-soft-bg);
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .desktop-only { display: none; }
+    @media (min-width: 768px) { .desktop-only { display: inline-flex; } }
+
+    .shell { max-width: 760px; margin: 0 auto; padding: 14px 14px 28px; }
+    @media (min-width: 768px) { .shell { padding: 24px 24px 40px; } }
+
+    .notice-bar {
+      background: var(--bronze-soft);
+      border: 1px solid var(--bronze-border);
+      border-left: 4px solid var(--bronze);
+      border-radius: var(--radius-md);
+      padding: 10px 13px;
+      margin-bottom: 14px;
+      font-size: 12.5px;
+      line-height: 1.48;
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+    .notice-bar strong {
+      display: block;
+      color: var(--bronze);
+      font-size: 11.5px;
+      letter-spacing: 0.03em;
+      margin-bottom: 2px;
+    }
+
+    .sheet {
+      background: var(--card);
+      background-image: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 20px 18px 24px;
+      box-shadow: var(--shadow-md);
+      margin-bottom: 14px;
+    }
+    @media (min-width: 768px) { .sheet { padding: 32px 36px 36px; } }
+
+    .tag-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin-bottom: 10px; }
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 500;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--secondary);
+      max-width: 100%;
+    }
+    .tag-accent { background: var(--accent-soft-bg); border-color: rgba(36,76,56,0.24); color: var(--accent); }
+    .tag-caution { background: var(--bronze-soft); border-color: var(--bronze-border); color: var(--bronze); }
+    .tag-mock { background: var(--terracotta-soft); border-color: rgba(150,67,58,0.35); color: var(--terracotta); }
+
+    h1 {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: clamp(24px, 6vw, 33px);
+      line-height: 1.24;
+      letter-spacing: -0.02em;
+      margin: 0 0 10px;
+      color: var(--ink);
+    }
+    .hero-sub {
+      font-family: var(--font-serif);
+      font-weight: 400;
+      font-size: clamp(16px, 4vw, 19px);
+      line-height: 1.4;
+      color: var(--accent);
+      margin: 0 0 12px;
+    }
+    .hero-summary { font-size: 15.5px; line-height: 1.58; color: var(--secondary); margin: 0 0 14px; }
+    .hero-meta { font-size: 12.5px; color: var(--muted); display: flex; flex-wrap: wrap; gap: 4px 12px; margin-bottom: 16px; }
+
+    /* Overview compact lists */
+    .ov-section-title {
+      font-family: var(--font-serif);
+      font-weight: 500;
+      font-size: 19px;
+      margin: 0 0 4px;
+      color: var(--ink);
+    }
+    .ov-section-lead { font-size: 13px; color: var(--muted); margin: 0 0 12px; }
+    .divide-list { list-style: none; padding: 0; margin: 0; }
+    .divide-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-top: 1px solid var(--border);
+    }
+    .divide-row:first-child { border-top: 0; padding-top: 4px; }
+    .divide-row:last-child { padding-bottom: 2px; }
+    .divide-link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      width: 100%;
+      text-decoration: none;
+      color: inherit;
+      padding: 4px 0;
+      min-height: 44px;
+    }
+    .divide-link:hover .row-title { color: var(--accent); }
+    .row-title { font-size: 14.5px; font-weight: 500; color: var(--ink); line-height: 1.38; }
+    .row-val { font-family: var(--font-serif); font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); white-space: nowrap; flex-shrink: 0; }
+    .row-muted { font-size: 12px; color: var(--muted); white-space: nowrap; flex-shrink: 0; }
+
+    /* Figures strip */
+    .figures-grid { display: grid; grid-template-columns: 1fr; gap: 10px; margin: 0 0 18px; }
+    @media (min-width: 640px) {
+      .figures-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
+      .figures-grid.cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    .fig-tile {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 13px 14px;
+      box-shadow: var(--shadow-inset);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      transition: box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .fig-tile.is-caution { background: var(--bronze-soft); border-color: var(--bronze-border); border-top: 3px solid var(--bronze); }
+    .fig-label { font-size: 12px; font-weight: 600; color: var(--secondary); line-height: 1.35; }
+    .fig-value { font-family: var(--font-serif); font-size: 22px; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink); line-height: 1.2; margin-top: 2px; word-break: break-word; }
+    .fig-unit { font-family: var(--font-sans); font-size: 13px; font-weight: 500; color: var(--secondary); margin-left: 3px; }
+    .fig-state { font-size: 12px; font-weight: 600; color: var(--accent); margin-top: 2px; line-height: 1.35; }
+    .fig-tile.is-caution .fig-state { color: var(--bronze); }
+    .fig-sub { font-size: 12px; color: var(--muted); line-height: 1.4; margin-top: 2px; }
+
+    /* Quick jump nav */
+    .toc-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px 8px;
+      padding: 10px 12px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      margin-bottom: 6px;
+      font-size: 13px;
+    }
+    .toc-label { color: var(--muted); font-size: 12.5px; font-weight: 500; margin-right: 2px; }
+    .toc-link {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      border-radius: 999px;
+      color: var(--accent);
+      background: var(--card);
+      border: 1px solid var(--border);
+      text-decoration: none;
+      font-weight: 500;
+      font-size: 12.5px;
+      min-height: 32px;
+    }
+
+    /* Reading sections */
+    .read-block { padding-top: 22px; margin-top: 20px; border-top: 1px solid var(--border); scroll-margin-top: 72px; }
+    .block-head { display: flex; align-items: baseline; gap: 10px; margin-bottom: 6px; }
+    .block-num { font-size: 12.5px; font-weight: 700; color: var(--accent); letter-spacing: 0.04em; flex-shrink: 0; }
+    .read-block h2 { font-family: var(--font-serif); font-weight: 500; font-size: clamp(20px, 4.5vw, 24px); line-height: 1.28; margin: 0; color: var(--ink); }
+    .block-lead { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+
+    .subgroup { margin-top: 15px; }
+    .subgroup:first-of-type { margin-top: 8px; }
+    .subgroup h3 { font-size: 13px; font-weight: 700; color: var(--secondary); margin: 0 0 8px; }
+
+    .prose-list { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 11px; }
+    .prose-item {
+      padding: 4px 0 4px 14px;
+      border-left: 2px solid var(--border-strong);
+      border-radius: 2px;
+      transition: background 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+    }
+    .prose-item.is-missing {
+      background: var(--bronze-soft);
+      border: 1px solid var(--bronze-border);
+      border-left: 3px solid var(--bronze);
+      border-radius: var(--radius-sm);
+      padding: 10px 13px;
+    }
+    .prose-item.is-returned,
+    .fig-tile.is-returned {
+      background: var(--accent-soft) !important;
+      border-color: var(--accent) !important;
+      box-shadow: 0 0 0 3px rgba(36,76,56,0.22);
+      border-radius: var(--radius-sm);
+      padding-left: 12px;
+      padding-right: 10px;
+    }
+    .item-status-tag { display: inline-block; font-size: 11.5px; font-weight: 600; color: var(--bronze); margin-bottom: 3px; }
+    .item-text { margin: 0; color: var(--ink); font-size: 15px; line-height: 1.6; }
+    .item-foot { margin-top: 4px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 12px; color: var(--muted); }
+    .cite-link {
+      display: inline;
+      padding: 2px 0;
+      margin: 0;
+      border: 0;
+      background: none;
+      color: var(--accent);
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 500;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    .guardrails { margin-top: 24px; padding: 14px 16px; background: var(--surface-alt); border: 1px solid var(--border); border-radius: var(--radius-md); display: grid; grid-template-columns: 1fr; gap: 10px; }
+    @media (min-width: 640px) { .guardrails { grid-template-columns: 1fr 1fr; gap: 14px; } }
+    .guardrail-item strong { display: block; font-size: 12.5px; color: var(--ink); margin-bottom: 2px; }
+    .guardrail-item p { margin: 0; font-size: 13px; color: var(--secondary); line-height: 1.5; }
+    .acceptance-foot { margin-top: 12px; font-size: 12px; color: var(--muted); }
+
+    /* Verification accordions */
+    details.verify-acc {
+      background: var(--card);
+      background-image: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+      margin-top: 12px;
+      overflow: hidden;
+    }
+    details.verify-acc > summary {
+      list-style: none;
+      cursor: pointer;
+      padding: 13px 16px;
+      min-height: 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-weight: 600;
+      font-size: 14px;
+      color: var(--ink);
+    }
+    details.verify-acc > summary::-webkit-details-marker { display: none; }
+    .acc-toggle { font-size: 12px; font-weight: 600; color: var(--accent); flex-shrink: 0; }
+    .acc-body { padding: 12px 16px 16px; border-top: 1px solid var(--border); }
+
+    .source-row {
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      margin-bottom: 8px;
+    }
+    .source-row:last-child { margin-bottom: 0; }
+    .source-row.is-highlighted { border-color: var(--accent); background: var(--accent-soft); }
+    .source-name { font-weight: 600; font-size: 13.5px; color: var(--ink); }
+    .source-meta { font-size: 12px; color: var(--secondary); margin-top: 2px; }
+
+    .ledger-item { padding: 8px 0; border-bottom: 1px solid var(--border); font-size: 13px; }
+    .ledger-item:last-child { border-bottom: 0; padding-bottom: 0; }
+
+    /* Case list */
+    .case-list { display: flex; flex-direction: column; gap: 12px; }
+    .case-card {
+      display: block;
+      text-decoration: none;
+      color: inherit;
+      background: var(--card);
+      background-image: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: var(--shadow-sm);
+    }
+    .case-card:hover { border-color: var(--accent); }
+    .case-card h2 { font-family: var(--font-serif); font-weight: 500; font-size: 20px; margin: 6px 0; }
+    .case-card-cta { font-size: 13.5px; font-weight: 600; color: var(--accent); margin-top: 8px; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 8px; margin: 12px 0 14px; }
+    .filter-btn { min-height: 44px; padding: 8px 14px; border-radius: 999px; border: 1px solid var(--border-strong); background: var(--card-bg); color: var(--ink); font-size: 13px; cursor: pointer; }
+    .filter-btn[aria-pressed="true"] { background: var(--accent-soft-bg); border-color: var(--accent); color: var(--accent); font-weight: 600; }
+
+    /* Mobile bottom bar */
+    .bottom-bar {
+      position: fixed;
+      left: 0; right: 0; bottom: 0;
+      z-index: 120;
+      background: var(--header-bg);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border-top: 1px solid var(--border);
+      padding: 8px 12px;
+    }
+    @media (min-width: 768px) { .bottom-bar { display: none; } }
+    .bottom-bar-inner { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .bottom-bar .btn { width: 100%; min-height: 44px; font-size: 12.5px; padding: 6px 4px; }
+
+    @media (max-width: 375px) {
+      .shell { padding: 12px 10px 24px; }
+      .sheet { padding: 16px 14px 20px; border-radius: 16px; }
+      .wordmark-btn { font-size: 18px; }
+    }
+
+    @media print {
+      body { background: #FFFFFF !important; background-image: none !important; color: #111827 !important; padding-bottom: 0 !important; }
+      .site-header, .bottom-bar, .toc-bar, .filter-bar, .btn-return { display: none !important; }
+      .shell { padding: 0 !important; max-width: 100% !important; }
+      .sheet, details.verify-acc, .fig-tile, .prose-item.is-missing, .guardrails {
+        background: #FFFFFF !important; background-image: none !important; box-shadow: none !important; border: 1px solid #CBD5E1 !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <div class="header-left">
+        <button id="header-back-btn" class="btn" type="button" hidden data-testid="header-back-btn"></button>
+        <button id="site-wordmark" class="wordmark-btn" type="button" data-testid="wordmark-btn"></button>
+      </div>
+      <div class="header-right">
+        <button id="header-print-btn" class="btn desktop-only" type="button"></button>
+        <button id="theme-toggle-btn" class="btn" type="button" data-testid="theme-toggle-btn"></button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content" class="shell">
+    <div id="notice-bar" class="notice-bar" role="note" data-testid="notice-bar"></div>
+    <div id="app-root"></div>
+  </main>
+
+  <nav class="bottom-bar" id="mobile-bottom-bar">
+    <div class="bottom-bar-inner" id="bottom-bar-actions"></div>
+  </nav>
+
+  <script id="dm01-bundle" type="application/json">{"banner": {"body": "Bản HTML này dùng 100% dữ liệu giả cho cả hai vụ việc và trang tổng quan; không chứa hồ sơ thật, mã nội bộ hay dữ liệu riêng tư.", "title": "MẪU GIẢ CÓ NHÃN · AN TOÀN ĐỂ CHIA SẺ THỬ LUỒNG"}, "cases": [{"blocks": [{"anchor": "vi-sao-de-xuat", "lead": "Dữ liệu mẫu giả mô phỏng.", "order": 1, "shortNav": "1. Vì sao đề xuất", "subgroups": [{"heading": "", "items": [{"dateLabel": "18/12/2026 (mẫu giả)", "isMissing": false, "isReply": false, "pageLabel": "Trang mẫu", "requiresSource": false, "sourceIndex": 0, "speakerRole": "Dữ liệu mẫu giả", "statusLabel": "Đã đối chiếu hồ sơ mẫu", "text": "Hợp đồng bảo trì mẫu liệt kê 600 phương tiện chữa cháy hiện hữu đang thuộc kỳ bảo trì 10/2025–09/2026."}, {"dateLabel": "18/12/2026 (mẫu giả)", "isMissing": false, "isReply": false, "pageLabel": "Trang mẫu", "requiresSource": false, "sourceIndex": 2, "speakerRole": "Dữ liệu mẫu giả", "statusLabel": "Chào giá chưa có chứng từ giải ngân", "text": "Tờ trình dự toán mẫu nêu phương án thay mới 620 bình và bổ sung 8 bình với tổng giá chào 540.000.000 đồng."}]}], "title": "Vì sao có đề xuất này?"}, {"anchor": "cu-dan-hoi-gi", "lead": "Dữ liệu mẫu giả mô phỏng.", "order": 2, "shortNav": "2. Cư dân hỏi gì", "subgroups": [{"heading": "", "items": [{"dateLabel": "18/12/2026 (mẫu giả)", "isMissing": false, "isReply": false, "pageLabel": "Trang mẫu", "requiresSource": false, "sourceIndex": 0, "speakerRole": "Ý kiến cư dân (mẫu giả)", "statusLabel": "Mẫu giả", "text": "Đề nghị công khai danh sách kiểm kê theo mã thiết bị và biên bản kiểm định trước khi phê duyệt mua mới (mẫu giả)."}, {"dateLabel": "Mẫu giả", "isMissing": true, "isReply": false, "pageLabel": "Phạm vi mẫu giả", "requiresSource": false, "sourceIndex": null, "speakerRole": "Ghi nhận trạng thái hồ sơ (mẫu giả)", "statusLabel": "chưa có bản đầy đủ trong hồ sơ đã kiểm", "text": "Chưa tìm thấy phản hồi trong hồ sơ mẫu giả."}]}], "title": "Cư dân đang hỏi gì?"}, {"anchor": "ho-so-va-chua-ro", "lead": "Dữ liệu mẫu giả mô phỏng.", "order": 3, "shortNav": "3. Hồ sơ & chưa rõ", "subgroups": [{"heading": "", "items": [{"dateLabel": "Mẫu giả", "isMissing": true, "isReply": false, "pageLabel": "Phạm vi mẫu giả", "requiresSource": false, "sourceIndex": null, "speakerRole": "Ghi nhận hồ sơ thiếu (mẫu giả)", "statusLabel": "Chưa có trong hồ sơ mẫu giả", "text": "Bảng kiểm kê bình chữa cháy theo mã thiết bị và hạn kiểm định — Xác định chính xác từng phương tiện nào thực sự cần thay mới thay vì thay đồng loạt."}, {"dateLabel": "Mẫu giả", "isMissing": true, "isReply": false, "pageLabel": "Phạm vi mẫu giả", "requiresSource": false, "sourceIndex": null, "speakerRole": "Ghi nhận hồ sơ thiếu (mẫu giả)", "statusLabel": "Chưa có trong hồ sơ mẫu giả", "text": "Biên bản kiểm định thủy lực, hồ sơ bảo hành và kết luận chuyên môn — Phân định phần thuộc trách nhiệm bảo trì hiện hành với phần cần mua sắm mới."}]}], "title": "Hồ sơ nào trả lời được và việc nào chưa xác nhận?"}], "categoryLabel": "Nội dung kiến nghị chính", "checkedThroughDate": "Không áp dụng (mẫu giả)", "dataSourceBadge": "MẪU GIẢ CÓ NHÃN · Không chứa hồ sơ thật", "figures": [{"dateLabel": "Kỳ bảo trì mẫu 10/2025–09/2026", "kindLabel": "Số lượng danh mục hiện hữu", "label": "Danh mục bảo trì hiện hữu", "pageLabel": "Trang mẫu", "shortLabel": "Danh mục bảo trì hiện hữu", "sourceIndex": 0, "stateLabel": "Không phải khoản chi", "taxBasis": "", "tone": "neutral", "unit": "phương tiện", "valueText": "600"}, {"dateLabel": "Dự kiến năm 2026 (mẫu giả)", "kindLabel": "Số lượng trong phương án đề xuất", "label": "Phương án đề xuất thay và bổ sung", "pageLabel": "Trang mẫu", "shortLabel": "Phương án đề xuất thay và bổ sung", "sourceIndex": 2, "stateLabel": "Chưa phải khối lượng nghiệm thu", "taxBasis": "", "tone": "neutral", "unit": "phương tiện", "valueText": "620 thay + 8 bổ sung"}, {"dateLabel": "Tờ trình mẫu 06/2026", "kindLabel": "Chào giá · Chưa có chứng từ chi", "label": "Giá trị phương án chào giá", "pageLabel": "Trang mẫu", "shortLabel": "Giá trị phương án chào giá", "sourceIndex": 2, "stateLabel": "Đây là số dự toán mẫu giả; tài liệu này không xác nhận đã chi.", "taxBasis": "", "tone": "caution", "unit": "đồng", "valueText": "540.000.000"}], "guardrailNotes": [{"label": "Dữ liệu mẫu giả", "text": "Toàn bộ số liệu đều mô phỏng; không phải số liệu thật hay phát hành chính thức."}], "isMock": true, "oneLineSummary": "Đối chiếu danh mục phương tiện chữa cháy hiện hữu với phương án chào giá thay mới chưa có chứng từ chi.", "readingStatus": "Mẫu giả (dùng để thử luồng đọc)", "slug": "thay-va-bo-sung-binh-chua-chay-mau-gia", "sources": [{"displayName": "[Mẫu giả] Hợp đồng bảo trì hệ thống PCCC (nhà thầu mẫu)", "docDate": "01/10/2025", "docType": "Hợp đồng bảo trì"}, {"displayName": "[Mẫu giả] Báo cáo vận hành tháng 12/2025", "docDate": "31/12/2025", "docType": "Báo cáo BQL"}, {"displayName": "[Mẫu giả] Tài liệu Hội nghị nhà chung cư thường niên 2026", "docDate": "10/01/2026 (mẫu)", "docType": "Tài liệu Hội nghị"}], "title": "[Mẫu giả] Thay và bổ sung bình chữa cháy", "topicLabel": "An toàn PCCC và hạ tầng", "verificationLedger": [{"dateLabel": "18/12/2026 (mẫu giả)", "isMissing": false, "isReply": false, "pageLabel": "Trang mẫu", "requiresSource": false, "sourceIndex": 0, "speakerRole": "Dữ liệu mẫu giả", "statusLabel": "Đã đối chiếu hồ sơ mẫu", "text": "Hợp đồng bảo trì mẫu liệt kê 600 phương tiện chữa cháy hiện hữu đang thuộc kỳ bảo trì 10/2025–09/2026."}, {"dateLabel": "18/12/2026 (mẫu giả)", "isMissing": false, "isReply": false, "pageLabel": "Trang mẫu", "requiresSource": false, "sourceIndex": 2, "speakerRole": "Dữ liệu mẫu giả", "statusLabel": "Chào giá chưa có chứng từ giải ngân", "text": "Tờ trình dự toán mẫu nêu phương án thay mới 620 bình và bổ sung 8 bình với tổng giá chào 540.000.000 đồng."}, {"dateLabel": "18/12/2026 (mẫu giả)", "isMissing": false, "isReply": false, "pageLabel": "Trang mẫu", "requiresSource": false, "sourceIndex": 0, "speakerRole": "Ý kiến cư dân (mẫu giả)", "statusLabel": "Mẫu giả", "text": "Đề nghị công khai danh sách kiểm kê theo mã thiết bị và biên bản kiểm định trước khi phê duyệt mua mới (mẫu giả)."}, {"dateLabel": "Mẫu giả", "isMissing": true, "isReply": false, "pageLabel": "Phạm vi mẫu giả", "requiresSource": false, "sourceIndex": null, "speakerRole": "Ghi nhận trạng thái hồ sơ (mẫu giả)", "statusLabel": "chưa có bản đầy đủ trong hồ sơ đã kiểm", "text": "Chưa tìm thấy phản hồi trong hồ sơ mẫu giả."}, {"dateLabel": "Mẫu giả", "isMissing": true, "isReply": false, "pageLabel": "Phạm vi mẫu giả", "requiresSource": false, "sourceIndex": null, "speakerRole": "Ghi nhận hồ sơ thiếu (mẫu giả)", "statusLabel": "Chưa có trong hồ sơ mẫu giả", "text": "Bảng kiểm kê bình chữa cháy theo mã thiết bị và hạn kiểm định — Xác định chính xác từng phương tiện nào thực sự cần thay mới thay vì thay đồng loạt."}, {"dateLabel": "Mẫu giả", "isMissing": true, "isReply": false, "pageLabel": "Phạm vi mẫu giả", "requiresSource": false, "sourceIndex": null, "speakerRole": "Ghi nhận hồ sơ thiếu (mẫu giả)", "statusLabel": "Chưa có trong hồ sơ mẫu giả", "text": "Biên bản kiểm định thủy lực, hồ sơ bảo hành và kết luận chuyên môn — Phân định phần thuộc trách nhiệm bảo trì hiện hành với phần cần mua sắm mới."}]}, {"blocks": [{"anchor": "vi-sao-de-xuat", "lead": "Dữ liệu mẫu giả mô phỏng.", "order": 1, "shortNav": "1. Vì sao đề xuất", "subgroups": [{"heading": "", "items": [{"dateLabel": "18/12/2026 (mẫu giả)", "isMissing": false, "isReply": false, "pageLabel": "Trang mẫu", "requiresSource": false, "sourceIndex": 2, "speakerRole": "Dữ liệu mẫu giả", "statusLabel": "Đã khớp giao dịch trên sao kê mẫu", "text": "Hai sao kê ngân hàng mẫu ghi nhận lệnh hoàn trả 800.000.000 đồng vào ngày 15/11/2025 giữa Quỹ vận hành và Quỹ bảo trì."}, {"dateLabel": "18/12/2026 (mẫu giả)", "isMissing": false, "isReply": false, "pageLabel": "Trang mẫu", "requiresSource": false, "sourceIndex": 0, "speakerRole": "Dữ liệu mẫu giả", "statusLabel": "Cần bổ sung chứng từ đối chiếu", "text": "So với tổng số dư đối chiếu 1.200.000.000 đồng nêu trong phản ánh mẫu, còn phần chênh 400.000.000 đồng chưa thấy biên bản bù trừ hoặc chứng từ chuyển tiền tương ứng trong bộ hồ sơ đang kiểm."}]}], "title": "Vì sao có đề xuất này?"}, {"anchor": "cu-dan-hoi-gi", "lead": "Dữ liệu mẫu giả mô phỏng.", "order": 2, "shortNav": "2. Cư dân hỏi gì", "subgroups": [{"heading": "", "items": [{"dateLabel": "Mẫu giả", "isMissing": true, "isReply": false, "pageLabel": "Phạm vi mẫu giả", "requiresSource": false, "sourceIndex": null, "speakerRole": "Ghi nhận trạng thái hồ sơ (mẫu giả)", "statusLabel": "Chưa có dữ kiện câu hỏi / phản hồi", "text": "Chưa ghi nhận câu hỏi cư dân riêng trong hồ sơ mẫu giả (không chèn câu hỏi giả để lấp bố cục)."}]}], "title": "Cư dân đang hỏi gì?"}, {"anchor": "ho-so-va-chua-ro", "lead": "Dữ liệu mẫu giả mô phỏng.", "order": 3, "shortNav": "3. Hồ sơ & chưa rõ", "subgroups": [{"heading": "", "items": [{"dateLabel": "Mẫu giả", "isMissing": true, "isReply": false, "pageLabel": "Phạm vi mẫu giả", "requiresSource": false, "sourceIndex": null, "speakerRole": "Ghi nhận hồ sơ thiếu (mẫu giả)", "statusLabel": "Chưa có trong hồ sơ mẫu giả", "text": "Sổ chi tiết theo dõi công nợ và luân chuyển giữa Quỹ bảo trì và Quỹ vận hành — Xác định số dư đầu kỳ, ngày ghi sổ và thẩm quyền phê duyệt từng bút toán."}, {"dateLabel": "Mẫu giả", "isMissing": true, "isReply": false, "pageLabel": "Phạm vi mẫu giả", "requiresSource": false, "sourceIndex": null, "speakerRole": "Ghi nhận hồ sơ thiếu (mẫu giả)", "statusLabel": "Chưa có trong hồ sơ mẫu giả", "text": "Chứng từ lệnh chuyển bị hoàn trước đó và chứng từ hoàn trả 800.000.000 đồng — Đối khớp đầy đủ đường đi của khoản tiền đã ghi nhận trên sao kê mẫu."}]}], "title": "Hồ sơ nào trả lời được và việc nào chưa xác nhận?"}], "categoryLabel": "Chứng cứ và thông tin bổ sung", "checkedThroughDate": "Không áp dụng (mẫu giả)", "dataSourceBadge": "MẪU GIẢ CÓ NHÃN · Không chứa hồ sơ thật", "figures": [{"dateLabel": "Kỳ hồ sơ mẫu năm 2025", "kindLabel": "Tổng số dư đang đối chiếu", "label": "Tổng số dư đối chiếu giữa hai quỹ", "pageLabel": "Trang mẫu", "shortLabel": "Tổng số dư đối chiếu giữa hai quỹ", "sourceIndex": 0, "stateLabel": "Mới đối chiếu một phần", "taxBasis": "", "tone": "neutral", "unit": "đồng", "valueText": "1.200.000.000"}, {"dateLabel": "Ngày 15/11/2025 (mẫu giả)", "kindLabel": "Đã khớp lệnh hoàn trả", "label": "Phần đã khớp lệnh hoàn trả trên sao kê", "pageLabel": "Trang mẫu", "shortLabel": "Phần đã khớp lệnh hoàn trả trên sao kê", "sourceIndex": 2, "stateLabel": "Có chứng từ giao dịch mẫu ngày 15/11/2025", "taxBasis": "", "tone": "neutral", "unit": "đồng", "valueText": "800.000.000"}], "guardrailNotes": [{"label": "Dữ liệu mẫu giả", "text": "Toàn bộ số liệu đều mô phỏng; không phải số liệu thật hay phát hành chính thức."}], "isMock": true, "oneLineSummary": "Tách rõ tổng số dư đối chiếu giữa hai quỹ thành phần đã khớp lệnh hoàn trả và phần chênh còn thiếu căn cứ bù trừ.", "readingStatus": "Mẫu giả (dùng để thử luồng đọc)", "slug": "chung-tu-so-du-va-phan-chenh-giua-hai-quy-mau-gia", "sources": [{"displayName": "[Mẫu giả] Thư điện tử tổng hợp ý kiến cư dân về đối chiếu hai quỹ", "docDate": "15/02/2026 (mẫu)", "docType": "Ý kiến cư dân"}, {"displayName": "[Mẫu giả] Quy chế Thu, chi Tài chính Ban quản trị năm 2024", "docDate": "2024", "docType": "Quy chế tài chính"}, {"displayName": "[Mẫu giả] Sao kê tài khoản Quỹ vận hành tại Ngân hàng A năm 2025 (có mộc)", "docDate": "15/11/2025", "docType": "Sao kê ngân hàng"}], "title": "[Mẫu giả] Chứng từ đối chiếu số dư và phần chênh giữa hai quỹ", "topicLabel": "An toàn tiền quỹ", "verificationLedger": [{"dateLabel": "18/12/2026 (mẫu giả)", "isMissing": false, "isReply": false, "pageLabel": "Trang mẫu", "requiresSource": false, "sourceIndex": 2, "speakerRole": "Dữ liệu mẫu giả", "statusLabel": "Đã khớp giao dịch trên sao kê mẫu", "text": "Hai sao kê ngân hàng mẫu ghi nhận lệnh hoàn trả 800.000.000 đồng vào ngày 15/11/2025 giữa Quỹ vận hành và Quỹ bảo trì."}, {"dateLabel": "18/12/2026 (mẫu giả)", "isMissing": false, "isReply": false, "pageLabel": "Trang mẫu", "requiresSource": false, "sourceIndex": 0, "speakerRole": "Dữ liệu mẫu giả", "statusLabel": "Cần bổ sung chứng từ đối chiếu", "text": "So với tổng số dư đối chiếu 1.200.000.000 đồng nêu trong phản ánh mẫu, còn phần chênh 400.000.000 đồng chưa thấy biên bản bù trừ hoặc chứng từ chuyển tiền tương ứng trong bộ hồ sơ đang kiểm."}, {"dateLabel": "Mẫu giả", "isMissing": true, "isReply": false, "pageLabel": "Phạm vi mẫu giả", "requiresSource": false, "sourceIndex": null, "speakerRole": "Ghi nhận trạng thái hồ sơ (mẫu giả)", "statusLabel": "Chưa có dữ kiện câu hỏi / phản hồi", "text": "Chưa ghi nhận câu hỏi cư dân riêng trong hồ sơ mẫu giả (không chèn câu hỏi giả để lấp bố cục)."}, {"dateLabel": "Mẫu giả", "isMissing": true, "isReply": false, "pageLabel": "Phạm vi mẫu giả", "requiresSource": false, "sourceIndex": null, "speakerRole": "Ghi nhận hồ sơ thiếu (mẫu giả)", "statusLabel": "Chưa có trong hồ sơ mẫu giả", "text": "Sổ chi tiết theo dõi công nợ và luân chuyển giữa Quỹ bảo trì và Quỹ vận hành — Xác định số dư đầu kỳ, ngày ghi sổ và thẩm quyền phê duyệt từng bút toán."}, {"dateLabel": "Mẫu giả", "isMissing": true, "isReply": false, "pageLabel": "Phạm vi mẫu giả", "requiresSource": false, "sourceIndex": null, "speakerRole": "Ghi nhận hồ sơ thiếu (mẫu giả)", "statusLabel": "Chưa có trong hồ sơ mẫu giả", "text": "Chứng từ lệnh chuyển bị hoàn trước đó và chứng từ hoàn trả 800.000.000 đồng — Đối khớp đầy đủ đường đi của khoản tiền đã ghi nhận trên sao kê mẫu."}]}], "overview": {"ctaLabel": "Xem danh sách vụ việc mẫu", "lead": "Dữ liệu trong bản này hoàn toàn là mẫu giả để bạn thử trải nghiệm bấm trên mọi thiết bị mà không lộ hồ sơ thật.", "metaLine": "Bản mô phỏng · 2 vụ việc mẫu giả", "notice": "Toàn bộ nội dung trong bản này là dữ liệu mô phỏng phục vụ thử nghiệm trải nghiệm.", "pilotNote": "Duyệt luồng đọc không đồng nghĩa với duyệt dữ kiện, merge hay phát hành.", "subtitle": "Tổng quan → Danh sách vụ việc → Chi tiết → Nguồn → Quay lại đoạn đang đọc", "tiers": [{"title": "1. Số dư đối chiếu mẫu", "value": "1,2 tỷ"}, {"title": "2. Dự toán phương án mẫu", "value": "540 tr"}], "tiersHeading": "Số liệu mô phỏng (không cộng gộp)", "tiersLead": "Chỉ dùng minh họa bố cục.", "title": "Thử nghiệm luồng đọc Portal theo từng vụ việc", "topics": [{"id": "R1", "label": "1. An toàn tiền quỹ", "matchLabel": "An toàn tiền quỹ"}, {"id": "R5", "label": "2. An toàn PCCC và hạ tầng", "matchLabel": "An toàn PCCC và hạ tầng"}], "topicsHeading": "Chủ đề mẫu", "topicsLead": "Chọn chủ đề để lọc nhanh."}, "siteName": "Khu dân cư Mẫu (Bản thử luồng)", "ui": {"acceptanceNoticeLabel": "Ba trạng thái riêng biệt:", "acceptanceNoticeText": "Kỹ thuật: đạt kiểm tự động · Khả năng hiểu: chưa nghiệm thu khả năng hiểu · Xác nhận dữ kiện: 100% dữ liệu mẫu giả (không chứa hồ sơ thật).", "backLabel": "← Danh sách", "backToListLabel": "← Danh sách", "backToOverviewLabel": "← Tổng quan", "caseCountUnit": "vụ", "docDatePrefix": "Ngày: ", "docTypePrefix": "Loại: ", "emptySources": "Không có tài liệu gắn với bản ghi này.", "ledgerHeading": "Lớp kiểm chứng chi tiết từng đoạn nguồn", "ledgerLead": "Mọi câu trên trang đọc chính và bảng dưới đây đều sinh từ cùng một bản ghi chuẩn. Mã nội bộ và ID kho lưu trữ chỉ giữ ở bảng nội bộ.", "listAllLabel": "Tất cả", "listHeading": "Chọn một vụ việc để đọc", "listLead": "Hai vụ việc dưới đây có cấu trúc khác nhau nhưng dùng chung một mẫu đọc một cột và ba nhịp: vì sao có đề xuất → cư dân hỏi gì → hồ sơ nào trả lời được.", "listOpenCta": "Đọc bản tóm tắt →", "missingSourceFallback": "Thiếu nguồn tài liệu đối chiếu — không hiển thị như kết luận.", "navCasesLabel": "Vụ việc", "navOverviewLabel": "Tổng quan", "notInPilotLabel": "Chưa mở trong vòng thử", "pageTitleSuffix": "Bản đọc vụ việc", "printLabel": "In A4", "returnToParagraphLabel": "↑ Quay lại đoạn vừa đọc", "scopePrefix": "Phạm vi kiểm: ", "sourcesHeading": "Danh mục tài liệu đối chiếu", "sourcesJumpLabel": "Xem nguồn", "speakerPrefix": "Nguồn phát ngôn: ", "statusPrefix": "Trạng thái: ", "statusSuffix": "Chưa công khai · Chưa nộp đơn", "themeToDark": "Tối", "themeToLight": "Sáng", "tocLabel": "Mục đọc nhanh:", "toggleClose": "Thu gọn", "toggleOpen": "Mở", "topLabel": "Đầu trang"}}</script>
+  <script>
+    (function () {
+      "use strict";
+      function el(tag, attrs, children) {
+        var n = document.createElement(tag);
+        if (attrs) {
+          Object.keys(attrs).forEach(function (k) {
+            var v = attrs[k];
+            if (v === null || v === undefined || v === false) return;
+            if (k === "className") n.className = v;
+            else if (k === "textContent") n.textContent = v;
+            else if (k.indexOf("on") === 0 && typeof v === "function") n.addEventListener(k.slice(2).toLowerCase(), v);
+            else n.setAttribute(k, v === true ? "" : String(v));
+          });
+        }
+        if (children) {
+          (Array.isArray(children) ? children : [children]).forEach(function (c) {
+            if (c === null || c === undefined || c === false) return;
+            n.appendChild(typeof c === "string" ? document.createTextNode(c) : c);
+          });
+        }
+        return n;
+      }
+      function clear(n) { while (n.firstChild) n.removeChild(n.firstChild); }
+
+      var bundle = JSON.parse(document.getElementById("dm01-bundle").textContent);
+      var ui = bundle.ui || {};
+      var state = {
+        topic: "ALL",
+        theme: "light",
+        lastReadSlotId: null,
+        lastReadCiteEl: null,
+        returnTimer: null
+      };
+
+      var root = document.getElementById("app-root");
+      var backBtn = document.getElementById("header-back-btn");
+      var printBtn = document.getElementById("header-print-btn");
+      var wordmark = document.getElementById("site-wordmark");
+      var noticeBar = document.getElementById("notice-bar");
+      var bottomBar = document.getElementById("bottom-bar-actions");
+      var themeBtn = document.getElementById("theme-toggle-btn");
+
+      wordmark.textContent = bundle.siteName || "";
+      wordmark.addEventListener("click", function () { navigate("#/tong-quan"); });
+      printBtn.textContent = ui.printLabel || "Print";
+      printBtn.addEventListener("click", function () { window.print(); });
+
+      if (bundle.banner) {
+        noticeBar.appendChild(el("strong", { textContent: bundle.banner.title || "" }));
+        noticeBar.appendChild(el("span", { textContent: bundle.banner.body || "" }));
+      } else {
+        noticeBar.hidden = true;
+      }
+
+      function setTheme(t) {
+        state.theme = t;
+        document.documentElement.setAttribute("data-theme", t);
+        themeBtn.textContent = t === "light" ? (ui.themeToDark || "Dark") : (ui.themeToLight || "Light");
+      }
+      themeBtn.addEventListener("click", function () { setTheme(state.theme === "light" ? "dark" : "light"); });
+      setTheme("light");
+
+      function navigate(h) {
+        if (window.location.hash === h) render();
+        else window.location.hash = h;
+      }
+
+      function syncAccordionLabel(acc, labelNode) {
+        labelNode.textContent = acc.open ? (ui.toggleClose || "▲") : (ui.toggleOpen || "▼");
+      }
+
+      function clearSourceHighlights() {
+        var prev = document.querySelectorAll(".source-row.is-highlighted");
+        for (var i = 0; i < prev.length; i++) prev[i].classList.remove("is-highlighted");
+        var btns = document.querySelectorAll(".btn-return");
+        for (var j = 0; j < btns.length; j++) btns[j].remove();
+      }
+
+      function returnToReadingSlot() {
+        var slotId = state.lastReadSlotId;
+        var citeEl = state.lastReadCiteEl;
+        clearSourceHighlights();
+        var acc = document.getElementById("sources-acc");
+        if (acc) {
+          acc.open = false;
+          var lbl = acc.querySelector(".acc-toggle");
+          if (lbl) syncAccordionLabel(acc, lbl);
+        }
+        if (!slotId) return;
+        var target = document.querySelector('[data-slot="' + slotId + '"]');
+        if (target) {
+          target.scrollIntoView({ behavior: "smooth", block: "center" });
+          var old = document.querySelectorAll(".is-returned");
+          for (var i = 0; i < old.length; i++) old[i].classList.remove("is-returned");
+          target.classList.add("is-returned");
+          if (state.returnTimer) clearTimeout(state.returnTimer);
+          state.returnTimer = setTimeout(function () { target.classList.remove("is-returned"); }, 2600);
+          if (citeEl && typeof citeEl.focus === "function") {
+            citeEl.focus({ preventScroll: true });
+          }
+        }
+      }
+
+      function openSource(idx, slotId, citeEl) {
+        state.lastReadSlotId = slotId || null;
+        state.lastReadCiteEl = citeEl || null;
+        var acc = document.getElementById("sources-acc");
+        if (acc && !acc.open) {
+          acc.open = true;
+          var lbl = acc.querySelector(".acc-toggle");
+          if (lbl) syncAccordionLabel(acc, lbl);
+        }
+        clearSourceHighlights();
+        var row = document.getElementById("source-row-" + idx);
+        if (row) {
+          row.classList.add("is-highlighted");
+          if (slotId) {
+            var retBtn = el("button", {
+              type: "button",
+              className: "btn-return",
+              "data-testid": "return-to-slot-btn",
+              textContent: ui.returnToParagraphLabel || "↑ Back",
+              onClick: returnToReadingSlot
+            });
+            row.appendChild(retBtn);
+          }
+          row.scrollIntoView({ behavior: "smooth", block: "center" });
+          row.focus({ preventScroll: true });
+        }
+      }
+
+      function makeCiteButton(sources, sourceIndex, dateLabel, pageLabel, compact, slotId) {
+        if (typeof sourceIndex !== "number" || !sources[sourceIndex]) return null;
+        var s = sources[sourceIndex];
+        var parts = compact ? [] : [s.displayName];
+        if (dateLabel) parts.push(dateLabel);
+        if (pageLabel) parts.push(pageLabel);
+        var label = compact
+          ? "[" + (sourceIndex + 1) + "] " + (parts.length ? parts.join(" · ") : s.displayName)
+          : "[" + (sourceIndex + 1) + "] " + parts.join(" · ");
+        var btn = el("button", {
+          type: "button",
+          className: "cite-link",
+          title: s.displayName,
+          textContent: label
+        });
+        btn.addEventListener("click", function () { openSource(sourceIndex, slotId, btn); });
+        return btn;
+      }
+
+      function renderBottom(mode) {
+        clear(bottomBar);
+        if (mode === "detail") {
+          bottomBar.appendChild(el("button", { type: "button", className: "btn", textContent: ui.backToListLabel, onClick: function () { navigate("#/vu-viec"); } }));
+          bottomBar.appendChild(el("button", {
+            type: "button",
+            className: "btn btn-primary",
+            textContent: ui.sourcesJumpLabel,
+            onClick: function () {
+              var acc = document.getElementById("sources-acc");
+              if (acc) {
+                acc.open = true;
+                var lbl = acc.querySelector(".acc-toggle");
+                if (lbl) syncAccordionLabel(acc, lbl);
+                acc.scrollIntoView({ behavior: "smooth" });
+              }
+            }
+          }));
+          bottomBar.appendChild(el("button", { type: "button", className: "btn", textContent: ui.printLabel, onClick: function () { window.print(); } }));
+        } else {
+          bottomBar.appendChild(el("button", {
+            type: "button",
+            className: mode === "overview" ? "btn btn-primary" : "btn",
+            textContent: ui.navOverviewLabel,
+            onClick: function () { navigate("#/tong-quan"); }
+          }));
+          bottomBar.appendChild(el("button", {
+            type: "button",
+            className: mode === "list" ? "btn btn-primary" : "btn",
+            textContent: ui.navCasesLabel,
+            onClick: function () { navigate("#/vu-viec"); }
+          }));
+          bottomBar.appendChild(el("button", { type: "button", className: "btn", textContent: ui.printLabel, onClick: function () { window.print(); } }));
+        }
+      }
+
+      function renderOverview() {
+        var ov = bundle.overview || {};
+        var cases = bundle.cases || [];
+        backBtn.hidden = true;
+        renderBottom("overview");
+        document.title = (ui.navOverviewLabel || "") + (bundle.siteName ? " · " + bundle.siteName : "");
+
+        var hero = el("section", { className: "sheet", "data-testid": "overview-hero" }, [
+          ov.metaLine ? el("div", { className: "tag-row" }, [
+            el("span", { className: "tag tag-accent", textContent: ov.metaLine })
+          ]) : null,
+          el("h1", { textContent: ov.title || "" }),
+          ov.subtitle ? el("p", { className: "hero-sub", textContent: ov.subtitle }) : null,
+          ov.lead ? el("p", { className: "hero-summary", textContent: ov.lead }) : null,
+          el("a", {
+            className: "btn btn-primary btn-block",
+            href: "#/vu-viec",
+            "data-testid": "overview-cta-cases",
+            textContent: (ov.ctaLabel || "") + " (" + cases.length + ") →"
+          }),
+          ov.pilotNote ? el("p", { className: "acceptance-foot", style: "margin-top:10px;", textContent: ov.pilotNote }) : null
+        ]);
+        root.appendChild(hero);
+
+        // 05 topics
+        if (Array.isArray(ov.topics) && ov.topics.length > 0) {
+          var tSheet = el("section", { className: "sheet" }, [
+            el("h2", { className: "ov-section-title", textContent: ov.topicsHeading || "" }),
+            ov.topicsLead ? el("p", { className: "ov-section-lead", textContent: ov.topicsLead }) : null
+          ]);
+          var ulT = el("ul", { className: "divide-list" });
+          ov.topics.forEach(function (tp) {
+            var count = cases.filter(function (c) { return c.topicId === tp.id || c.topicLabel === tp.matchLabel; }).length;
+            var li = el("li", { className: "divide-row" });
+            if (count > 0) {
+              li.appendChild(el("a", {
+                className: "divide-link",
+                href: "#/vu-viec?chu-de=" + encodeURIComponent(tp.matchLabel || tp.label),
+                onClick: function () { state.topic = tp.matchLabel || tp.label; }
+              }, [
+                el("span", { className: "row-title", textContent: tp.label }),
+                el("span", { className: "tag tag-accent", textContent: count + " " + (ui.caseCountUnit || "") + " →" })
+              ]));
+            } else {
+              li.appendChild(el("span", { className: "row-title", textContent: tp.label }));
+              li.appendChild(el("span", { className: "row-muted", textContent: ui.notInPilotLabel || "" }));
+            }
+            ulT.appendChild(li);
+          });
+          tSheet.appendChild(ulT);
+          root.appendChild(tSheet);
+        }
+
+        // 04 independent metric tiers (never summed)
+        if (Array.isArray(ov.tiers) && ov.tiers.length > 0) {
+          var mSheet = el("section", { className: "sheet" }, [
+            el("h2", { className: "ov-section-title", textContent: ov.tiersHeading || "" }),
+            ov.tiersLead ? el("p", { className: "ov-section-lead", textContent: ov.tiersLead }) : null
+          ]);
+          var ulM = el("ul", { className: "divide-list" });
+          ov.tiers.forEach(function (tr) {
+            ulM.appendChild(el("li", { className: "divide-row" }, [
+              el("span", { className: "row-title", textContent: tr.title }),
+              el("span", { className: "row-val", textContent: tr.value })
+            ]));
+          });
+          mSheet.appendChild(ulM);
+          if (ov.notice) mSheet.appendChild(el("p", { className: "acceptance-foot", style: "margin-top:12px;", textContent: ov.notice }));
+          root.appendChild(mSheet);
+        }
+      }
+
+      function renderList(cases, topicParam) {
+        state.topic = topicParam || "ALL";
+        backBtn.hidden = false;
+        backBtn.textContent = ui.backToOverviewLabel || "←";
+        backBtn.onclick = function () { navigate("#/tong-quan"); };
+        renderBottom("list");
+        document.title = (ui.listHeading || "") + (bundle.siteName ? " · " + bundle.siteName : "");
+
+        root.appendChild(el("section", { className: "sheet", style: "margin-bottom:12px;" }, [
+          el("h1", { textContent: ui.listHeading || "" }),
+          el("p", { className: "hero-summary", style: "margin-bottom:0;", textContent: ui.listLead || "" })
+        ]));
+
+        var topics = [];
+        cases.forEach(function (c) { if (topics.indexOf(c.topicLabel) === -1) topics.push(c.topicLabel); });
+        if (topics.length > 1) {
+          var fb = el("div", { className: "filter-bar" });
+          fb.appendChild(el("button", {
+            type: "button",
+            className: "filter-btn",
+            "aria-pressed": String(state.topic === "ALL"),
+            textContent: (ui.listAllLabel || "") + " (" + cases.length + ")",
+            onClick: function () { state.topic = "ALL"; navigate("#/vu-viec"); }
+          }));
+          topics.forEach(function (tp) {
+            var cnt = cases.filter(function (c) { return c.topicLabel === tp; }).length;
+            fb.appendChild(el("button", {
+              type: "button",
+              className: "filter-btn",
+              "aria-pressed": String(state.topic === tp),
+              textContent: tp + " (" + cnt + ")",
+              onClick: function () { navigate("#/vu-viec?chu-de=" + encodeURIComponent(tp)); }
+            }));
+          });
+          root.appendChild(fb);
+        }
+
+        var shown = state.topic === "ALL" ? cases : cases.filter(function (c) { return c.topicLabel === state.topic; });
+        if (shown.length === 0) shown = cases;
+        var wrap = el("div", { className: "case-list", "data-testid": "case-list" });
+        shown.forEach(function (c, idx) {
+          wrap.appendChild(el("a", {
+            className: "case-card",
+            href: "#/vu-viec/" + encodeURIComponent(c.slug),
+            "data-case-idx": String(idx),
+            "data-slug": c.slug
+          }, [
+            el("div", { className: "tag-row" }, [
+              el("span", { className: "tag tag-accent", textContent: c.topicLabel }),
+              el("span", { className: c.isMock ? "tag tag-mock" : "tag tag-caution", textContent: c.dataSourceBadge })
+            ]),
+            el("h2", { textContent: c.title }),
+            el("p", { className: "block-lead", style: "margin:0;", textContent: c.oneLineSummary }),
+            el("div", { className: "case-card-cta", textContent: ui.listOpenCta || "→" })
+          ]));
+        });
+        root.appendChild(wrap);
+      }
+
+      function renderDetail(c) {
+        state.lastReadSlotId = null;
+        state.lastReadCiteEl = null;
+        backBtn.hidden = false;
+        backBtn.textContent = ui.backToListLabel || "←";
+        backBtn.onclick = function () { navigate("#/vu-viec"); };
+        renderBottom("detail");
+        document.title = c.title + (ui.pageTitleSuffix ? " · " + ui.pageTitleSuffix : "");
+
+        var sheet = el("article", { className: "sheet", "data-testid": "reading-sheet", "data-slug": c.slug });
+        var sources = c.sources || [];
+
+        sheet.appendChild(el("div", { className: "tag-row" }, [
+          el("span", { className: "tag tag-accent", textContent: c.topicLabel }),
+          el("span", { className: "tag", textContent: c.categoryLabel }),
+          el("span", { className: c.isMock ? "tag tag-mock" : "tag tag-caution", textContent: c.dataSourceBadge })
+        ]));
+        sheet.appendChild(el("h1", { textContent: c.title }));
+        sheet.appendChild(el("p", { className: "hero-summary", textContent: c.oneLineSummary }));
+        sheet.appendChild(el("div", { className: "hero-meta" }, [
+          el("span", { textContent: (ui.scopePrefix || "") + c.checkedThroughDate }),
+          el("span", { textContent: (ui.statusPrefix || "") + c.readingStatus + (ui.statusSuffix ? " · " + ui.statusSuffix : "") })
+        ]));
+
+        var figs = c.figures || [];
+        if (figs.length > 0) {
+          var fg = el("div", { className: "figures-grid" + (figs.length === 2 ? " cols-2" : "") });
+          figs.forEach(function (f, fi) {
+            var slotId = "f-" + fi;
+            var cite = makeCiteButton(sources, f.sourceIndex, f.dateLabel, f.pageLabel, true, slotId);
+            fg.appendChild(el("div", {
+              className: "fig-tile" + (f.tone === "caution" ? " is-caution" : ""),
+              "data-slot": slotId
+            }, [
+              el("div", { className: "fig-label", textContent: f.shortLabel || f.label }),
+              el("div", { className: "fig-value" }, [
+                el("span", { textContent: f.valueText }),
+                f.unit ? el("span", { className: "fig-unit", textContent: f.unit }) : null
+              ]),
+              el("div", { className: "fig-state", textContent: f.stateLabel || f.kindLabel }),
+              f.taxBasis ? el("div", { className: "fig-sub", textContent: f.taxBasis }) : null,
+              cite ? el("div", { className: "fig-sub", style: "margin-top:auto;padding-top:4px;" }, cite) : null
+            ]));
+          });
+          sheet.appendChild(fg);
+        }
+
+        var blocks = (c.blocks || []).slice().sort(function (a, b) { return (a.order || 0) - (b.order || 0); });
+        if (blocks.length > 1) {
+          var toc = el("nav", { className: "toc-bar" }, [
+            el("span", { className: "toc-label", textContent: ui.tocLabel || "" })
+          ]);
+          blocks.forEach(function (b) {
+            toc.appendChild(el("a", {
+              className: "toc-link",
+              href: "#" + b.anchor,
+              textContent: b.shortNav || b.title,
+              onClick: function (ev) {
+                ev.preventDefault();
+                var target = document.getElementById(b.anchor);
+                if (target) target.scrollIntoView({ behavior: "smooth" });
+              }
+            }));
+          });
+          sheet.appendChild(toc);
+        }
+
+        blocks.forEach(function (b, bi) {
+          var sec = el("section", { className: "read-block", id: b.anchor });
+          sec.appendChild(el("div", { className: "block-head" }, [
+            el("span", { className: "block-num", textContent: String(b.order || (bi + 1)).padStart(2, "0") }),
+            el("h2", { textContent: b.title })
+          ]));
+          if (b.lead) sec.appendChild(el("p", { className: "block-lead", textContent: b.lead }));
+
+          (b.subgroups || []).forEach(function (sg, sgi) {
+            var sgWrap = el("div", { className: "subgroup" });
+            if (sg.heading) sgWrap.appendChild(el("h3", { textContent: sg.heading }));
+            var ul = el("ul", { className: "prose-list" });
+            (sg.items || []).forEach(function (it, ii) {
+              var slotId = "b" + bi + "-g" + sgi + "-i" + ii;
+              var cls = "prose-item" + (it.isMissing ? " is-missing" : "");
+              var cite = makeCiteButton(sources, it.sourceIndex, it.dateLabel, it.pageLabel, true, slotId);
+              var footChildren = [];
+              if (it.speakerRole) footChildren.push(el("span", { textContent: (ui.speakerPrefix || "") + it.speakerRole }));
+              if (cite) footChildren.push(cite);
+              else if (it.dateLabel || it.pageLabel) {
+                footChildren.push(el("span", { textContent: [it.dateLabel, it.pageLabel].filter(Boolean).join(" · ") }));
+              }
+              ul.appendChild(el("li", { className: cls, "data-slot": slotId }, [
+                it.isMissing && it.statusLabel ? el("div", { className: "item-status-tag", textContent: it.statusLabel }) : null,
+                el("p", { className: "item-text", textContent: it.text }),
+                el("div", { className: "item-foot" }, footChildren)
+              ]));
+            });
+            sgWrap.appendChild(ul);
+            sec.appendChild(sgWrap);
+          });
+          sheet.appendChild(sec);
+        });
+
+        var gr = c.guardrailNotes || [];
+        if (gr.length > 0) {
+          var grBox = el("div", { className: "guardrails" });
+          gr.forEach(function (g) {
+            grBox.appendChild(el("div", { className: "guardrail-item" }, [
+              el("strong", { textContent: g.label }),
+              el("p", { textContent: g.text })
+            ]));
+          });
+          sheet.appendChild(grBox);
+        }
+
+        if (ui.acceptanceNoticeText) {
+          sheet.appendChild(el("p", {
+            className: "acceptance-foot",
+            textContent: (ui.acceptanceNoticeLabel ? ui.acceptanceNoticeLabel + " " : "") + ui.acceptanceNoticeText
+          }));
+        }
+        root.appendChild(sheet);
+
+        // Sources accordion
+        var srcToggle = el("span", { className: "acc-toggle", textContent: ui.toggleOpen || "▼" });
+        var srcAcc = el("details", { className: "verify-acc", id: "sources-acc", "data-testid": "sources-acc" }, [
+          el("summary", null, [
+            el("span", { textContent: (ui.sourcesHeading || "Sources") + " (" + sources.length + ")" }),
+            srcToggle
+          ])
+        ]);
+        srcAcc.addEventListener("toggle", function () { syncAccordionLabel(srcAcc, srcToggle); });
+        var srcBody = el("div", { className: "acc-body" });
+        if (sources.length === 0) {
+          srcBody.appendChild(el("p", { className: "source-meta", textContent: ui.emptySources || "" }));
+        } else {
+          sources.forEach(function (s, idx) {
+            srcBody.appendChild(el("div", { className: "source-row", id: "source-row-" + idx, tabindex: "-1" }, [
+              el("div", { className: "source-name", textContent: "[" + (idx + 1) + "] " + s.displayName }),
+              el("div", { className: "source-meta", textContent: (ui.docTypePrefix || "") + s.docType + " · " + (ui.docDatePrefix || "") + s.docDate })
+            ]));
+          });
+        }
+        srcAcc.appendChild(srcBody);
+        root.appendChild(srcAcc);
+
+        // Ledger accordion
+        var ledger = c.verificationLedger || [];
+        if (ledger.length > 0) {
+          var ledToggle = el("span", { className: "acc-toggle", textContent: ui.toggleOpen || "▼" });
+          var ledAcc = el("details", { className: "verify-acc", id: "ledger-acc" }, [
+            el("summary", null, [
+              el("span", { textContent: (ui.ledgerHeading || "Ledger") + " (" + ledger.length + ")" }),
+              ledToggle
+            ])
+          ]);
+          ledAcc.addEventListener("toggle", function () { syncAccordionLabel(ledAcc, ledToggle); });
+          var ledBody = el("div", { className: "acc-body" });
+          if (ui.ledgerLead) ledBody.appendChild(el("p", { className: "source-meta", style: "margin-bottom:10px;", textContent: ui.ledgerLead }));
+          ledger.forEach(function (row) {
+            var cite = makeCiteButton(sources, row.sourceIndex, row.dateLabel, row.pageLabel, false, null);
+            ledBody.appendChild(el("div", { className: "ledger-item" }, [
+              el("div", { className: "source-meta", textContent: row.statusLabel + " · " + row.speakerRole }),
+              el("div", { style: "margin:2px 0;", textContent: row.text }),
+              cite ? el("div", null, cite) : el("div", { className: "source-meta", textContent: [row.dateLabel, row.pageLabel].filter(Boolean).join(" · ") })
+            ]));
+          });
+          ledAcc.appendChild(ledBody);
+          root.appendChild(ledAcc);
+        }
+      }
+
+      function render() {
+        clear(root);
+        var cases = bundle.cases || [];
+        var raw = window.location.hash || "";
+        if (!raw || raw === "#") {
+          try { window.history.replaceState(null, "", "#/tong-quan"); } catch (e) {}
+          raw = "#/tong-quan";
+        }
+        var parts = raw.split("?");
+        var path = parts[0];
+        var query = new URLSearchParams(parts[1] || "");
+        if (path.indexOf("#/vu-viec/") === 0) {
+          var slug = decodeURIComponent(path.slice("#/vu-viec/".length));
+          var found = cases.find(function (c) { return c.slug === slug; });
+          if (found) { renderDetail(found); window.scrollTo(0, 0); return; }
+        }
+        if (path === "#/vu-viec") {
+          var tp = query.get("chu-de");
+          renderList(cases, tp);
+          window.scrollTo(0, 0);
+          return;
+        }
+        state.topic = "ALL";
+        renderOverview();
+        window.scrollTo(0, 0);
+      }
+
+      window.addEventListener("hashchange", render);
+      render();
+    })();
+  </script>
+</body>
+</html>
