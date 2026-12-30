@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none';form-action 'none'">
+<title>Sân Lá · Cổng thông tin mô phỏng</title>
+<style>
+*{box-sizing:border-box}body{--paper:#f1f3ee;--card:#fff;--ink:#183b31;--muted:#546861;--line:#d7dfd7;--chip:#e1eee5;margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 system-ui,sans-serif}
+body.dark{--paper:#111c19;--card:#1d2d27;--ink:#eef4e7;--muted:#bfcdc4;--line:#40564d;--chip:#324d41}
+button,input,a{font:inherit;color:inherit}button,a{cursor:pointer;min-height:44px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none}
+button{background:none;border:none;padding:8px 12px}button:hover,a:hover{text-decoration:underline;text-underline-offset:4px}
+:focus-visible{outline:3px solid #c58f3f;outline-offset:3px}
+header{background:var(--card);border-bottom:1px solid var(--line)}
+.wrap{width:min(100% - 40px,920px);margin:auto}
+header .wrap,footer,.bar,.meta{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{min-height:74px}.logo,h1,h2,h3{font-family:"Iowan Old Style","Palatino Linotype","Liberation Serif",serif;font-weight:500;letter-spacing:-.025em;line-height:1.14}
+.logo{font-size:30px}.tools{display:flex;align-items:center;gap:14px;font-size:14px}
+#theme{border:1px solid var(--line);border-radius:50%;width:44px;font-size:23px}
+main{padding:28px 0 46px}
+.hero{position:relative;overflow:hidden;background:linear-gradient(115deg,#113d32,#27614e);border-radius:24px;padding:40px;color:#fffdf2;box-shadow:0 12px 24px #183b3112}
+.hero svg{position:absolute;bottom:0;right:0;width:44%;height:auto}.hero>div{position:relative;width:59%}
+.kicker{font-size:12px;letter-spacing:.12em;text-transform:uppercase;font-weight:650;color:#e8d9aa}
+h1{font-size:clamp(34px,5vw,49px);margin:14px 0}p{margin:8px 0 0}.hero p{color:#d9e8dd;max-width:390px}
+.search{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:15px;padding:0 17px;margin:26px 0 15px;border:1px solid var(--line);box-shadow:0 3px 6px #183b3106}
+.search input{border:0;min-width:0;width:100%;padding:16px 0;background:transparent;font-size:16px;outline:none}.search:focus-within{box-shadow:0 0 0 2px #779e85}input::placeholder{color:var(--muted)}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav button,.pill{border-radius:24px;font-size:14px;border:1px solid var(--line);padding:8px 16px}button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.bar{margin:30px 0 14px}h2{font-size:30px;margin:0}.muted,footer{color:var(--muted);font-size:14px}
+.card,article{background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 2px 3px #163a2804,0 6px 18px #163a2804}
+.card{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 26px;margin-bottom:12px;transition:border-color .2s}
+.card:hover{border-color:#7c9986;text-decoration:none}.card:hover h3{text-decoration:underline;text-underline-offset:4px}
+h3{margin:10px 0 6px;font-size:25px}.card p{margin:0;color:var(--muted);font-size:15px}
+.tag{display:inline-block;background:var(--chip);color:var(--ink);font-size:13px;font-weight:600;padding:4px 11px;border-radius:16px}
+.arrow{font-size:24px;flex:none}.back{padding-left:0}.reader{max-width:740px;margin:auto}
+article{padding:clamp(20px,5vw,46px);margin:14px 0 30px}article h1{font-size:clamp(32px,5vw,43px)}article p{font-size:17px;line-height:1.75}
+article section{border-top:1px solid var(--line);margin-top:25px;padding-top:22px}article h2{font-size:25px}
+blockquote{margin:20px 0 0;border-left:3px solid #b89a54;padding:16px 20px;background:var(--chip);border-radius:0 12px 12px 0}
+footer{border-top:1px solid var(--line);padding:18px 0 36px;flex-wrap:wrap}
+[hidden]{display:none!important}
+@media(max-width:650px){.wrap{width:calc(100% - 28px)}header .wrap{min-height:64px}.tools{gap:5px;font-size:13px}.hero{padding:24px 21px 100px}.hero>div{width:100%}.hero svg{width:180px;right:0;bottom:-23px}.hero p{font-size:15px}.hero h1{margin:9px 0}.card{padding:18px;gap:7px}h3{font-size:22px}.bar{margin-top:24px}h2{font-size:26px}nav{gap:6px}nav button{font-size:13px;padding:6px 12px}main{padding-top:16px}.search{margin-top:17px}.search input{font-size:16px}.kicker{font-size:11px}}
+@media print{header,footer,nav,.tools,.search,.back,.pill,#more{display:none}article{box-shadow:none;border:0}body.dark{background:white;color:black}}
+</style>
+<header><div class="wrap"><a class="logo" href="#home">Sân Lá</a><div class="tools"><a href="../">Bản mẫu cũ ↗</a><button id="theme" aria-label="Chuyển giao diện sáng tối">☾</button></div></div></header>
+<main class="wrap">
+<div id="home">
+<div class="hero">
+<svg viewBox="0 0 400 255" aria-hidden="true">
+<defs>
+<pattern id="windows" width="24" height="25" patternUnits="userSpaceOnUse"><path d="M5 4h13v16H5z" fill="#174b40"/><path d="M6 4h2v16H6z" fill="#92b6a1"/></pattern>
+<g id="tree"><path d="M0 0V-49" stroke="#cecb9e" stroke-width="3"/><ellipse cy="-59" rx="18" ry="39" fill="#91b494"/><path d="M0 -22v-52m0 28 10-13m-10 3-9-9" fill="none" stroke="#355f4d" stroke-width="2"/></g>
+</defs>
+<circle cx="282" cy="74" r="57" fill="#ebcf8e"/>
+<path d="M33 102h117m-66-12h38m189-55h65M20 187Q108 105 194 164T410 127V270H0" fill="#4e826a" stroke="#a7c3a4"/>
+<path d="M102 230V95l78-34v169M228 220V56l62 21v143" fill="#ced7b6"/>
+<path d="M180 61l48 18v152h-48M290 77l46 18v120h-46" fill="#729b81"/>
+<path d="M110 103h63v120h-63zM237 82h46v130h-46zM184 90h36v120h-36zM296 100h34v110h-34z" fill="url(#windows)"/>
+<path d="M25 222q90-52 203-20t196-10v66H0" fill="#123f35"/>
+<use href="#tree" x="80" y="230"/><use href="#tree" x="349" y="222"/><use href="#tree" x="382" y="245"/>
+<path d="M0 243Q95 196 210 230T410 215V265H0" fill="#507e60"/><path d="M100 256q55-43 139-44-61 11-85 44" fill="#e1d5b2"/>
+</svg>
+<div><span class="kicker">Bản thử · 100% dữ liệu giả lập</span><h1>Chuyện ở khu mình</h1><p>Tìm một chủ đề, đọc điều đã ghi nhận và xem cư dân có thể làm gì tiếp theo.</p></div>
+</div>
+<label class="search"><svg width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg><input id="query" type="search" aria-label="Tìm câu chuyện" placeholder="Tìm có dấu hoặc không dấu"></label>
+<nav aria-label="Lọc chủ đề"></nav>
+<div class="bar"><h2 id="heading">Tất cả câu chuyện</h2><span class="muted" id="count" aria-live="polite"></span></div>
+<div id="results"></div>
+</div>
+<div class="reader" hidden><div class="meta"><button class="back">← Danh sách</button><button class="pill" id="print">In bài</button></div><article></article><div id="more"><h2 class="bar">Đọc tiếp</h2><div id="related"></div></div></div>
+</main>
+<footer class="wrap"><span>Sân Lá là khu dân cư hư cấu. Mọi tình huống đều là giả lập.</span><a href="#home">Danh sách câu chuyện ↑</a></footer>
+<script>
+const stories=[
+['Vườn chung','Góc nào đủ nắng để trồng rau thơm?','Hai bồn cây nhận nắng vào những giờ khác nhau.','Trong ba buổi sáng, nhóm làm vườn thấy bồn phía đông có nắng đến gần trưa. Bồn sát mái che chỉ nhận nắng xiên vào cuối ngày.','Nhật ký làm vườn ghi lại ba ngày trời quang.','Chưa biết bóng râm thay đổi ra sao vào mùa mưa.','Thử một chậu húng ở mỗi bồn và theo dõi trong hai tuần.'],
+['Lối đi','Vì sao đường lát đá còn đọng nước?','Sau cơn mưa, một khúc cua khô chậm hơn phần còn lại.','Nhóm đi bộ ghi nhận một vũng nhỏ cạnh ghế gỗ. Lối vòng qua vườn khô sớm hơn.','Bản phác lối đi đánh dấu vị trí vũng nước cạnh ghế.','Chưa xác định nước đến từ vòi tưới hay từ rãnh thoát.','Quan sát đoạn đường trước và sau lần tưới kế tiếp.'],
+['Thư viện','Mở thêm một buổi đọc cuối tuần','Kệ truyện tranh đông bạn đọc vào sáng chủ nhật.','Hai buổi đọc gần đây đều kín chỗ ở bàn dài. Một số bạn chuyển sang ngồi ở hiên.','Sổ phòng đọc ghi số ghế được dùng theo từng buổi.','Chưa rõ bao nhiêu người có thể tham dự chiều thứ bảy.','Đặt bảng chọn giờ tại cửa thư viện trong một tuần.'],
+['Chiếu sáng','Đèn dưới giàn hoa bật lúc nào?','Giàn hoa tạo bóng râm sớm hơn khu sân mở.','Đèn dọc sân và đèn dưới giàn đang dùng chung một khung giờ. Lúc chiều muộn, lối dưới giàn tối trước.','Sơ đồ chiếu sáng cho thấy hai dãy dùng chung bộ hẹn giờ.','Cần đo độ sáng ở cả hai đầu lối đi.','Thử điều chỉnh một dãy trong ba buổi chiều và ghi lại thay đổi.'],
+['Sinh hoạt','Sân nhỏ có đủ chỗ cho buổi đổi cây?','Lối vào cần được giữ thông thoáng khi bày bàn.','Bản sắp xếp thử đặt hai bàn sát tường, để lại khoảng trống ở giữa cho người đi qua.','Sơ đồ buổi đổi cây có hai bàn và một lối đi giữa sân.','Chưa thử khi mọi người cùng mang chậu cây đến.','Dùng băng giấy đánh dấu chân bàn trước buổi sinh hoạt.'],
+['Vườn chung','Tưới cây vào sáng hay chiều?','Đất ở hai luống giữ ẩm khác nhau.','Luống sát hàng rào còn ẩm vào cuối ngày. Luống ngoài sân đã khô ở bề mặt.','Bảng chăm cây ghi thời điểm tưới bên cạnh từng luống.','Bề mặt khô chưa cho biết độ ẩm quanh rễ.','Đo độ ẩm dưới lớp đất mặt trước khi đổi lịch tưới.'],
+['Lối đi','Đặt ghế nghỉ cạnh vườn ở đâu?','Hai điểm có bóng mát nhưng tầm nhìn khác nhau.','Ghế thử cạnh bụi hoa nhìn ra sân. Vị trí thứ hai gần thư viện và ít người đi qua hơn.','Bản đồ đi bộ ghi vị trí của hai điểm nghỉ.','Chưa đo khoảng trống dành cho xe đẩy.','Đo bề rộng còn lại và thử đi qua bằng xe đẩy.'],
+['Thư viện','Góc trao đổi sách có cần thêm kệ?','Kệ dưới còn trống trong khi ngăn trên đã đầy.','Sách khổ lớn khó đặt đứng ở tầng dưới. Phần lớn sách mới được xếp lên ngăn trên.','Bản vẽ kệ cho thấy các tầng có thể đổi độ cao.','Chưa kiểm tra số sách khổ lớn thường có mỗi tuần.','Thử nâng một tầng và theo dõi chỗ trống trong tháng.'],
+['Chiếu sáng','Chọn ánh sáng cho bàn đọc ngoài hiên','Đèn hiện tại tạo bóng trên trang sách.','Khi thử đọc sách vào buổi tối, người ngồi ở đầu bàn che mất một phần ánh đèn.','Phác họa góc đọc cho thấy đèn nằm ngay sau ghế.','Chưa so sánh mức chói khi đổi hướng đèn.','Thử đèn có chụp ở hai bên bàn và ghi nhận cảm nhận của người đọc.'],
+['Sinh hoạt','Chia khung giờ dùng phòng thủ công','Lịch vẽ và gấp giấy đang trùng nhau.','Hai nhóm đều muốn dùng bàn lớn vào cùng một buổi. Bàn nhỏ vẫn trống vào buổi sáng.','Lịch mẫu có hai hoạt động cùng bắt đầu lúc ba giờ.','Chưa rõ nhóm nào có thể đổi sang buổi sáng.','Thử lịch luân phiên trong hai tuần rồi cùng đánh giá.']
+];
+const $=s=>document.querySelector(s),q=$('#query'),home=$('#home'),reader=$('.reader');
+function add(p,t,v,c){let e=document.createElement(t);e.textContent=v;if(c)e.className=c;p.append(e);return e}
+let topic='Tất cả',last,offset=0;
+const fold=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('đ','d');
+function card(parent,s){
+ const a=add(parent,'a','','card');a.href='#story-'+(stories.indexOf(s)+1);
+ const box=add(a,'div','');add(box,'span',s[0],'tag');add(box,'h3',s[1]);add(box,'p',s[2]);add(a,'span','→','arrow').ariaHidden='true';
+ if(parent===$('#results'))a.onclick=()=>{last=a;offset=scrollY};
+}
+function filter(){
+ for(const b of document.querySelectorAll('nav button'))b.setAttribute('aria-pressed',b.textContent===topic);
+ const terms=fold(q.value.trim()).split(/\s+/);
+ const hits=stories.filter(s=>(topic==='Tất cả'||topic===s[0])&&terms.every(w=>fold(s.join(' ')).includes(w)));
+ $('#heading').textContent=q.value.trim()?'Kết quả tìm kiếm':topic==='Tất cả'?'Tất cả câu chuyện':topic;
+ $('#count').textContent=hits.length+' bài';let list=$('#results');list.replaceChildren();hits.forEach(s=>card(list,s));
+ if(!hits.length){add(list,'p','Chưa tìm thấy câu chuyện phù hợp.');add(list,'button','Xóa bộ lọc','pill').onclick=()=>{q.value='';topic='Tất cả';filter();q.focus()}}
+}
+for(const t of new Set([topic,...stories.map(s=>s[0])]))add($('nav'),'button',t).onclick=()=>{topic=t;filter()};
+function render(){
+ const i=Number((location.hash.match(/^#story-(\d+)$/)||[])[1])-1,s=stories[i];
+ home.hidden=!!s;reader.hidden=!s;
+ if(!s){document.title='Sân Lá · Cổng thông tin mô phỏng';if(last?.isConnected){last.focus({preventScroll:true});scrollTo(0,offset)}return}
+ const a=$('article');a.replaceChildren();add(a,'span',s[0]+' · Giả lập','tag');
+ const h=add(a,'h1',s[1]);document.title=s[1]+' · Sân Lá';h.tabIndex=-1;add(a,'p',s[2]);
+ const sec=add(a,'section','');add(sec,'h2','Điều đã ghi nhận');add(sec,'p',s[3]);add(sec,'blockquote',s[4]);
+ for(const [title,body] of [['Điều cần làm rõ',s[5]],['Bước tiếp theo',s[6]]]){const block=add(a,'section','');add(block,'h2',title);add(block,'p',body)}
+ const more=$('#related');more.replaceChildren();card(more,stories.find(x=>x!==s&&x[0]===s[0]));card(more,stories[(i+1)%stories.length]);
+ h.focus({preventScroll:true});scrollTo(0,0);
+}
+q.oninput=filter;$('.back').onclick=()=>location.hash='home';$('#print').onclick=()=>print();
+$('#theme').onclick=e=>{e.currentTarget.textContent=document.body.classList.toggle('dark')?'☀':'☾'};
+history.scrollRestoration='manual';onhashchange=render;filter();render();
+</script></html>
